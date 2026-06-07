@@ -102,7 +102,7 @@
           }
         },
         {
-          "match": "\\b(?:functype|delegate)\\b",
+          "match": "\\b(?:functype|delegate|globalgroup)\\b",
           "name": "keyword.other.$0.system4"
         },
         {
@@ -172,28 +172,8 @@
     "operators": {
       "patterns": [
         {
-          "match": "<=?|>=?|[!=]==?",
-          "name": "keyword.operator.comparison.system4"
-        },
-        {
-          "match": "(?:[-+*\\/%&^|]|<<|>>)=|<-|<=>",
-          "name": "keyword.operator.assignment.system4"
-        },
-        {
-          "match": "!|&&|\\|\\|",
-          "name": "keyword.operator.logical.system4"
-        },
-        {
-          "match": "[&^|~]|<<|>>",
-          "name": "keyword.operator.bitwise.system4"
-        },
-        {
-          "match": "\\+\\+|--|[-+*\\/%]",
-          "name": "keyword.operator.arithmetic.system4"
-        },
-        {
-          "match": "=",
-          "name": "keyword.operator.assignment.system4"
+          "match": "<<=|>>=|<=>|===|!==|<=|>=|==|!=|&&|\\|\\||\\+\\+|--|<<|>>|\\+=|-=|\\*=|\\/=|%=|&=|\\^=|\\|=|<-|=>|[-+*\\/%&^|~!<>=]",
+          "name": "keyword.operator.system4"
         },
         {
           "match": "\\bnew\\b",

@@ -58,7 +58,7 @@ grammar[:keywords] = [
         tag_as: "entity.name.type.$1.system4",
     ),
     Pattern.new(
-        match: /\b(?:functype|delegate)\b/,
+        match: /\b(?:functype|delegate|globalgroup)\b/,
         tag_as: "keyword.other.$0.system4",
     ),
     Pattern.new(
@@ -76,29 +76,11 @@ grammar[:keywords] = [
 ]
 
 grammar[:operators] = [
+    # Alternatives are ordered longest-first because Oniguruma alternation
+    # matches the first alternative that succeeds, not the longest one.
     Pattern.new(
-        match: /<=?|>=?|[!=]==?/,
-        tag_as: "keyword.operator.comparison.system4",
-    ),
-    Pattern.new(
-        match: %r!(?:[-+*/%&^|]|<<|>>)=|<-|<=>!,
-        tag_as: "keyword.operator.assignment.system4",
-    ),
-    Pattern.new(
-        match: /!|&&|\|\|/,
-        tag_as: "keyword.operator.logical.system4",
-    ),
-    Pattern.new(
-        match: /[&^|~]|<<|>>/,
-        tag_as: "keyword.operator.bitwise.system4",
-    ),
-    Pattern.new(
-        match: %r!\+\+|--|[-+*/%]!,
-        tag_as: "keyword.operator.arithmetic.system4",
-    ),
-    Pattern.new(
-        match: /=/,
-        tag_as: "keyword.operator.assignment.system4",
+        match: %r{<<=|>>=|<=>|===|!==|<=|>=|==|!=|&&|\|\||\+\+|--|<<|>>|\+=|-=|\*=|/=|%=|&=|\^=|\|=|<-|=>|[-+*/%&^|~!<>=]},
+        tag_as: "keyword.operator.system4",
     ),
     Pattern.new(
         match: /\bnew\b/,
