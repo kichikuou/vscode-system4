@@ -53,7 +53,9 @@ Once you have decompiled the game, you can edit the source files and compile the
 
 1. Edit `.jaf` source files as you like.
 2. When you are done, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (the shortcut for the "Run Build Task" command).
-3. Select `system4: compile` from the list. This will overwrite the original `.ain` file.
+3. Select a build task from the list:
+   - `system4: compile` rebuilds the entire project and overwrites the `.ain` file.
+   - `system4: patch (current file)` patches the existing `.ain` file with only the currently open `.jaf` file (useful for faster iteration or keeping compatibility with existing save data).
 
 ### Debugging
 

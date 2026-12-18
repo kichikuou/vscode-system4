@@ -83,6 +83,9 @@
         "type": "system4-compile"
       },
       {
+        "type": "system4-patch"
+      },
+      {
         "type": "system4-aindecompiler-compile"
       }
     ],
