@@ -192,6 +192,7 @@
   },
   "scripts": {
     "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify --sourcemap",
+    "build:grammar": "node syntaxes/grammar.mjs",
     "test": "cd src && tsc"
   },
   "dependencies": {

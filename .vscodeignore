@@ -1,7 +1,7 @@
 .*
 .*/
 node_modules/
-syntaxes/grammar.rb
+syntaxes/grammar.mjs
 src/
 dist/*.js.map
 sys4lang-*.zip
