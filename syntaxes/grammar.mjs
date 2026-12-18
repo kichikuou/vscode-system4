@@ -18,9 +18,9 @@ const grammar = {
   patterns: [
     { include: "#comments" },
     { include: "#keywords" },
+    { include: "#literals" },
     { include: "#operators" },
     { include: "#punctuations" },
-    { include: "#literals" },
     {
       // ident '::' '~'? ident
       match: String.raw`(${IDENT})(::)(?:~?)(${IDENT})`,
@@ -63,11 +63,11 @@ const grammar = {
     keywords: {
       patterns: [
         {
-          match: String.raw`\b(?:break|continue|return|goto|jumps?|if|else|for|while|do|switch|case|default)\b`,
+          match: String.raw`\b(?:break|continue|return|goto|jumps?|if|else|for|foreach(?:_r)?|while|do|switch|case|default)\b`,
           name: "keyword.control.system4",
         },
         {
-          match: String.raw`\b(?:const|ref|array@)\b`,
+          match: String.raw`\b(?:const|ref|static|event|implements)\b`,
           name: "storage.modifier.system4",
         },
         {
@@ -75,15 +75,28 @@ const grammar = {
           name: "storage.type.modifier.$0.system4",
         },
         {
-          match: String.raw`\b(?:void|char|int|float|string|bool|lint)\b`,
+          match: String.raw`\b(?:void|char|int|float|string|bool|lint|array|var|hll_param|hll_func|unknown_functype|unknown_delegate)\b`,
           name: "storage.type.system4",
         },
         {
-          match: String.raw`(\b(?:class|struct)\b)(?:\s+)(${IDENT})`,
+          match: String.raw`\bDG_Func\b`,
+          name: "support.type.system4",
+        },
+        {
+          match: String.raw`(\b(?:class|struct|interface|enum)\b)(?:\s+)(${IDENT}(?:::${IDENT})*)`,
           captures: {
             1: { name: "storage.type.system4" },
-            2: { name: "entity.name.type.$1.system4" },
+            2: {
+              name: "entity.name.type.$1.system4",
+              patterns: [
+                { match: "::", name: "punctuation.separator.namespace.system4" },
+              ],
+            },
           },
+        },
+        {
+          match: String.raw`\b(?:class|struct|interface|enum)\b`,
+          name: "storage.type.system4",
         },
         {
           match: String.raw`\b(?:functype|delegate|globalgroup)\b`,
@@ -100,6 +113,25 @@ const grammar = {
         {
           match: String.raw`\bassert\b`,
           name: "keyword.operator.$0.system4",
+        },
+        {
+          // Attribute: [save_name("...")]
+          match: String.raw`(\[)\s*(save_name)\b(?=\s*\()`,
+          captures: {
+            1: { name: "punctuation.section.subscript.begin.system4" },
+            2: { name: "entity.other.attribute-name.system4" },
+          },
+        },
+        {
+          // Property and event accessors / hooks
+          match: String.raw`(?:^|(?<=[{;]))\s*\b(get|set|add|remove)\b(?=\s*[;{])`,
+          captures: {
+            1: { name: "keyword.other.accessor.system4" },
+          },
+        },
+        {
+          match: String.raw`\b(?:get|set|add|remove|preset|postset|post)\b(?=\s*\{)`,
+          name: "keyword.other.accessor.system4",
         },
       ],
     },
@@ -122,7 +154,7 @@ const grammar = {
           name: "constant.numeric.hex.system4",
         },
         {
-          match: String.raw`[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?`,
+          match: String.raw`(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+(?:[eE][+-]?[0-9]+)?`,
           name: "constant.numeric.decimal.system4",
         },
         { include: "#string" },
@@ -147,8 +179,12 @@ const grammar = {
         {
           // Alternatives are ordered longest-first because Oniguruma alternation
           // matches the first alternative that succeeds, not the longest one.
-          match: String.raw`<<=|>>=|<=>|===|!==|<=|>=|==|!=|&&|\|\||\+\+|--|<<|>>|\+=|-=|\*=|/=|%=|&=|\^=|\|=|<-|=>|[-+*/%&^|~!<>=]`,
+          match: String.raw`<<=|>>=|<=>|===|!==|<=|>=|==|!=|&&|\|\||\+\+|--|<<|>>|\+=|-=|\*=|/=|%=|&=|\^=|\|=|<-|=>|\?\?|\?(?!\.)|[-+*/%&^|~!<>=]`,
           name: "keyword.operator.system4",
+        },
+        {
+          match: String.raw`\bis\b`,
+          name: "keyword.operator.is.system4",
         },
         {
           match: String.raw`\bnew\b`,
@@ -164,12 +200,15 @@ const grammar = {
       patterns: [
         { match: ";", name: "punctuation.terminator.system4" },
         { match: ",", name: "punctuation.separator.system4" },
+        { match: "::", name: "punctuation.separator.namespace.system4" },
+        { match: ":", name: "punctuation.separator.colon.system4" },
         { match: String.raw`\(`, name: "punctuation.section.arguments.begin.system4" },
         { match: String.raw`\)`, name: "punctuation.section.arguments.end.system4" },
         { match: String.raw`\[`, name: "punctuation.section.subscript.begin.system4" },
         { match: String.raw`\]`, name: "punctuation.section.subscript.end.system4" },
         { match: String.raw`\{`, name: "punctuation.section.block.begin.system4" },
         { match: String.raw`\}`, name: "punctuation.section.block.end.system4" },
+        { match: String.raw`\?\.`, name: "punctuation.accessor.optional.system4" },
         { match: String.raw`\.`, name: "punctuation.accessor.member.system4" },
       ],
     },
