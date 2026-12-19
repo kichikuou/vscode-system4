@@ -2,3 +2,4 @@ node_modules/
 dist/
 sys4lang/
 *.vsix
+syntaxes/system4.tmLanguage.json
