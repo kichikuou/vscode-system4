@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 - 2026-12-21
+- Added the `system4: patch (current file)` build task to patch the existing
+  `.ain` file with only the currently open `.jaf` file.
+- Updated syntax highlighting for AIN v11/v12 language features.
+
 ## 1.4.1 - 2026-08-02
 - Automatically open `classes.jaf` after decompiling an AIN file.
 - Fixed compilation and decompilation from paths containing parentheses.
