@@ -187,6 +187,10 @@ const grammar = {
           name: "keyword.operator.is.system4",
         },
         {
+          match: String.raw`\bas\b`,
+          name: "keyword.operator.as.system4",
+        },
+        {
           match: String.raw`\bnew\b`,
           name: "keyword.other.system4",
         },
